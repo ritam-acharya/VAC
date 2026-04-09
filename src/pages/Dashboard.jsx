@@ -3,6 +3,7 @@ import { useMemo, useRef, useState } from "react";
 import axios from "axios";
 import { useAuth } from "../context/AuthContext";
 import MessageContent from "../components/MessageContent";
+import { apiUrl } from "../config/api";
 
 export default function Dashboard() {
   const [question, setQuestion] = useState("");
@@ -28,7 +29,7 @@ export default function Dashboard() {
 
     try {
       const { data } = await axios.post(
-        "http://localhost:5000/api/ai/ask",
+        apiUrl("/api/ai/ask"),
         { question: trimmed },
         { headers: { Authorization: `Bearer ${token}` } }
       );
